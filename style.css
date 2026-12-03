@@ -1,3 +1,28 @@
 body {
-    background-color: blue;
+    background-color: rgb(41, 41, 41);
+}
+
+h1 {
+    text-align: center;
+    color: rgb(230, 230, 230);
+}
+
+#grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+}
+
+.carte img {
+    width: 100%;
+    aspect-ratio: 63 / 88;
+}
+
+.carte {
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.carte:hover {
+    transform: scale(1.1);
 }

@@ -9,6 +9,7 @@ async function chargerCartes() {
         grille.appendChild(divCarte);
 
         const imgCarte = document.createElement("img");
+        imgCarte.loading = "lazy";
         imgCarte.src =  `${carte.image}/low.webp`;
         imgCarte.alt = `Image du pokémon ${carte.name}`;
         divCarte.appendChild(imgCarte);
