@@ -1,3 +1,26 @@
 [
-    
+    {
+        "id": "sv03.5-001",
+        "image": "https://assets.tcgdex.net/fr/sv/sv03.5/001",
+        "name": "Bulbizarre",
+        "rarity": "Commune",
+        "type": "Plante",
+        "hp": 70
+    },
+    {
+        "id": "sv03.5-024",
+        "image": "https://assets.tcgdex.net/fr/sv/sv03.5/024",
+        "name": "Arbok-ex",
+        "rarity": "Double rare",
+        "type": "Obscurité",
+        "hp": 270
+    },
+    {
+        "id": "sv03.5-200",
+        "image": "https://assets.tcgdex.net/fr/sv/sv03.5/200",
+        "name": "Tortank-ex",
+        "rarity": "Illustration spéciale rare",
+        "type": "Eau",
+        "hp": 330
+    }
 ]

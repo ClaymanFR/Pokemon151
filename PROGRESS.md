@@ -3,7 +3,7 @@
 ## Étapes
 
 - [x] Étape 0 : mise en place
-- [ ] Étape 1 : les données (en cours)
+- [x] Étape 1 : les données (3 cartes ; extension au set complet à faire plus tard)
 - [ ] Étape 2 : la grille en JavaScript
 - [ ] Étape 3 : interactivité de base
 - [ ] Étape 4 : première scène Three.js
@@ -18,6 +18,16 @@
 - Charger un script en module avec `type="module"` : il attend déjà la lecture du HTML, donc `defer` est inutile.
 - JSON : `[ ]` pour une liste, `{ }` pour un objet avec des paires `"clé": valeur`.
 
+### Étape 1
+- Interroger l'API TCGdex avec des URL (set 151 : `sv03.5`) et lire sa réponse en JSON.
+- Écrire un JSON valide : même structure pour chaque objet, pas de virgule après le dernier élément.
+- Éviter les répétitions : stocker l'URL de base de l'image et ajouter `/low.webp` ou `/high.webp` en JavaScript.
+
+### Git (en bonus)
+- `commit`, `remote`, `push`, `pull`, `clone` ; dépôt : https://github.com/ClaymanFR/Pokemon151
+
 ## Pour reprendre
 
-Prochaine mission : trouver l'identifiant du set 151 via une API et mettre 3 cartes dans `cartes.json`.
+Prochaine mission (étape 2) : charger `cartes.json` avec `fetch` et afficher les cartes dans une grille.
+
+Champs d'une carte : `id`, `image` (URL de base), `name`, `rarity`, `type`, `hp`.
