@@ -1,6 +1,7 @@
 [
     {
         "id": "sv03.5-001",
+        "localId": "001",
         "image": "https://assets.tcgdex.net/fr/sv/sv03.5/001",
         "name": "Bulbizarre",
         "rarity": "Commune",
@@ -9,6 +10,7 @@
     },
     {
         "id": "sv03.5-024",
+        "localId": "024",
         "image": "https://assets.tcgdex.net/fr/sv/sv03.5/024",
         "name": "Arbok-ex",
         "rarity": "Double rare",
@@ -17,6 +19,7 @@
     },
     {
         "id": "sv03.5-200",
+        "localId": "200",
         "image": "https://assets.tcgdex.net/fr/sv/sv03.5/200",
         "name": "Tortank-ex",
         "rarity": "Illustration spéciale rare",

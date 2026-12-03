@@ -6,8 +6,12 @@ async function chargerCartes() {
     cartes.forEach(carte => {
         const divCarte = document.createElement("div");
         divCarte.className = "carte";
-        divCarte.textContent = carte.name;
         grille.appendChild(divCarte);
+
+        const imgCarte = document.createElement("img");
+        imgCarte.src =  `${carte.image}/low.webp`;
+        imgCarte.alt = `Image du pokémon ${carte.name}`;
+        divCarte.appendChild(imgCarte);
     });
 }
 
