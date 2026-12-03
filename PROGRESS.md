@@ -4,7 +4,7 @@
 
 - [x] Étape 0 : mise en place
 - [x] Étape 1 : les données (3 cartes ; extension au set complet à faire plus tard)
-- [ ] Étape 2 : la grille en JavaScript
+- [x] Étape 2 : la grille en JavaScript
 - [ ] Étape 3 : interactivité de base
 - [ ] Étape 4 : première scène Three.js
 - [ ] Étape 5 : interaction 3D
@@ -23,11 +23,18 @@
 - Écrire un JSON valide : même structure pour chaque objet, pas de virgule après le dernier élément.
 - Éviter les répétitions : stocker l'URL de base de l'image et ajouter `/low.webp` ou `/high.webp` en JavaScript.
 
+### Étape 2
+- Charger des données avec `fetch` et `async`/`await`, puis créer des éléments (`forEach`, `createElement`, `appendChild`, template literals).
+- Faire une grille responsive (`repeat(auto-fill, minmax(180px, 1fr))`) et un effet au survol (`:hover`, `transform`, `transition`).
+- Utiliser `loading="lazy"`, `aspect-ratio`, les variables CSS et des polices Google Fonts.
+
 ### Git (en bonus)
 - `commit`, `remote`, `push`, `pull`, `clone` ; dépôt : https://github.com/ClaymanFR/Pokemon151
 
 ## Pour reprendre
 
-Prochaine mission (étape 2) : charger `cartes.json` avec `fetch` et afficher les cartes dans une grille.
+Prochaine mission (étape 3) : ouvrir une modale au clic sur une carte, puis ajouter la recherche par nom ou numéro.
 
-Champs d'une carte : `id`, `image` (URL de base), `name`, `rarity`, `type`, `hp`.
+Idée gardée pour plus tard : bouton thème clair / sombre (variables déjà prêtes dans `style.css`).
+
+Champs d'une carte : `id`, `localId`, `image` (URL de base), `name`, `rarity`, `type`, `hp`.

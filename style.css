@@ -1,10 +1,26 @@
+:root {
+    --couleur-fond-darkMode: #16161d;
+    --couleur-texte-darkMode: #f5f5f5;
+    --couleur-accent-darkMode: #dc0a2d;
+
+    --couleur-fond-brightMode: #f3eddc;
+    --couleur-texte-brightMode: #23232a;
+    --couleur-accent-brightMode: #c8102e;
+
+    --font-titre: "Press Start 2P", monospace;
+    --font-texte: "Nunito", sans-serif;
+}
+
 body {
-    background-color: rgb(41, 41, 41);
+    background-color: var(--couleur-fond-darkMode);
+    color: var(--couleur-texte-darkMode);
+    font-family: var(--font-texte);
 }
 
 h1 {
+    font-family: var(--font-titre);
     text-align: center;
-    color: rgb(230, 230, 230);
+    text-shadow: 2px 2px 5px var(--couleur-accent-darkMode);
 }
 
 #grille {
