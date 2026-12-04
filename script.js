@@ -55,19 +55,28 @@ async function chargerCartes() {
         });
     });
 
-    boutonModale.addEventListener('click', () => {
+    function fermerModale() {
         modale.classList.remove('ouverte');
+        if (peau.map) {          // s'il y a une image collée
+            peau.map.dispose();    // libérer sa mémoire
+            peau.map = null;       // la décoller
+            peau.needsUpdate = true;       // prévenir Three.js
+        }
+    };
+
+    boutonModale.addEventListener('click', () => {
+        fermerModale()
     });
 
     document.addEventListener('keydown', (event) => {
         if (event.key === "Escape") {
-            modale.classList.remove('ouverte');
+            fermerModale()
         }
     });
 
     modale.addEventListener('click', (event) => {
         if (event.target === modale) {
-            modale.classList.remove('ouverte');
+            fermerModale()
         }
     });
 
