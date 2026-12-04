@@ -1,3 +1,7 @@
+import * as THREE from 'three';
+console.log(THREE.REVISION);
+
+
 async function chargerCartes() {
     const response = await fetch('cartes.json');
     const cartes = await response.json();
