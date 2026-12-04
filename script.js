@@ -2,11 +2,13 @@ async function chargerCartes() {
     const response = await fetch('cartes.json');
     const cartes = await response.json();
     const grille = document.querySelector('#grille');
+    const modale = document.querySelector('#modale');
+    const modaleImage = document.querySelector('#modale-image');
 
     cartes.forEach(carte => {
-        const divCarte = document.createElement("div");
-        divCarte.className = "carte";
-        grille.appendChild(divCarte);
+        const divCarte = document.createElement("div");   // fabriquer
+        divCarte.className = "carte";                     // remplir
+        grille.appendChild(divCarte);                     // accrocher
 
         const imgCarte = document.createElement("img");
         imgCarte.loading = "lazy";
@@ -15,9 +17,10 @@ async function chargerCartes() {
         divCarte.appendChild(imgCarte);
 
         divCarte.addEventListener('click', () => {
-            console.log(carte.name);
+            modale.classList.add('ouverte');
+            modaleImage.src =  `${carte.image}/high.webp`;
+            modaleImage.alt = `Image du pokémon ${carte.name}`;
         });
-
     });
 }
 
