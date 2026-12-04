@@ -13,6 +13,8 @@ const forme = new THREE.PlaneGeometry(6.3, 8.8);
 const peau = new THREE.MeshBasicMaterial({ color: 'green' });
 const carte3D = new THREE.Mesh(forme, peau);
 scene.add(carte3D);
+const chargeur = new THREE.TextureLoader();
+
 
 async function chargerCartes() {
     const response = await fetch('cartes.json');
@@ -36,7 +38,14 @@ async function chargerCartes() {
 
         divCarte.addEventListener('click', () => {
             modale.classList.add('ouverte');
-            renderer.render(scene, camera); // prend la "photo"
+            chargeur.load(`${carte.image}/high.webp`, (texture) => {
+                // image chargée
+                texture.colorSpace = THREE.SRGBColorSpace;  // couleurs fidèles
+                peau.map = texture;                     // coller image
+                peau.color.set('white');                // enlever le vert
+                peau.needsUpdate = true;                // prévenir Three.js
+                renderer.render(scene, camera);             // photo
+            });
         });
     });
 
