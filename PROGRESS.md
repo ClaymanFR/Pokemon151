@@ -5,7 +5,7 @@
 - [x] Étape 0 : mise en place
 - [x] Étape 1 : les données (3 cartes ; extension au set complet à faire plus tard)
 - [x] Étape 2 : la grille en JavaScript
-- [ ] Étape 3 : interactivité de base
+- [x] Étape 3 : interactivité de base
 - [ ] Étape 4 : première scène Three.js
 - [ ] Étape 5 : interaction 3D
 - [ ] Étape 6 : reflets holographiques
@@ -28,12 +28,19 @@
 - Faire une grille responsive (`repeat(auto-fill, minmax(180px, 1fr))`) et un effet au survol (`:hover`, `transform`, `transition`).
 - Utiliser `loading="lazy"`, `aspect-ratio`, les variables CSS et des polices Google Fonts.
 
+### Étape 3
+- Réagir aux événements avec `addEventListener` (`click`, `keydown`, `input`) et comprendre `event.target` et le bubbling.
+- Ouvrir et fermer une modale avec `classList.add` / `classList.remove` (bouton, `Échap`, clic sur le voile).
+- Faire une recherche avec `filter`, `includes` et `toLowerCase`, puis masquer les cartes qui ne correspondent pas.
+
 ### Git (en bonus)
 - `commit`, `remote`, `push`, `pull`, `clone` ; dépôt : https://github.com/ClaymanFR/Pokemon151
 
 ## Pour reprendre
 
-Prochaine mission (étape 3) : ouvrir une modale au clic sur une carte, puis ajouter la recherche par nom ou numéro.
+Prochaine mission (étape 4) : première scène Three.js dans la modale (scène, caméra, renderer, boucle d'animation).
+
+À faire plus tard : étendre `cartes.json` au set complet.
 
 Idée gardée pour plus tard : bouton thème clair / sombre (variables déjà prêtes dans `style.css`).
 

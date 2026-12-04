@@ -67,3 +67,7 @@ h1 {
 #modale-image {
     max-height: 60vh;
 }
+
+.carte.cachee {
+    display: none;
+}

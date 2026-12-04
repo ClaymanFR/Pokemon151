@@ -5,9 +5,11 @@ async function chargerCartes() {
     const modale = document.querySelector('#modale');
     const modaleImage = document.querySelector('#modale-image');
     const boutonModale = document.querySelector('#fermer-modale');
+    const barreRecherche = document.querySelector('#search');
 
     cartes.forEach(carte => {
         const divCarte = document.createElement("div");   // fabriquer
+        carte.element = divCarte;
         divCarte.className = "carte";                     // remplir
         grille.appendChild(divCarte);                     // accrocher
 
@@ -39,6 +41,22 @@ async function chargerCartes() {
             modale.classList.remove('ouverte');
         }
     });
+
+    barreRecherche.addEventListener('input', () => {
+        const texte = barreRecherche.value.toLowerCase();
+        const resultats = cartes.filter((carte) => {
+            return carte.name.toLowerCase().includes(texte) || carte.localId.includes(texte);
+        });
+
+        cartes.forEach(carte => {
+            if (resultats.includes(carte)) {
+                carte.element.classList.remove('cachee');
+            } else {
+                carte.element.classList.add('cachee');
+            }
+        });
+    });
+
 
 }
 
