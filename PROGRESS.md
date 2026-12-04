@@ -6,7 +6,7 @@
 - [x] Étape 1 : les données (3 cartes ; extension au set complet à faire plus tard)
 - [x] Étape 2 : la grille en JavaScript
 - [x] Étape 3 : interactivité de base
-- [ ] Étape 4 : première scène Three.js
+- [x] Étape 4 : première scène Three.js
 - [ ] Étape 5 : interaction 3D
 - [ ] Étape 6 : reflets holographiques
 - [ ] Étape 7 : finitions
@@ -33,12 +33,19 @@
 - Ouvrir et fermer une modale avec `classList.add` / `classList.remove` (bouton, `Échap`, clic sur le voile).
 - Faire une recherche avec `filter`, `includes` et `toLowerCase`, puis masquer les cartes qui ne correspondent pas.
 
+### Étape 4
+- Assembler une scène Three.js (scène, caméra, renderer, mesh = géométrie + matériau) et la dessiner en boucle avec `requestAnimationFrame`.
+- Charger une image en texture avec `TextureLoader` (`SRGBColorSpace`, `needsUpdate`) et libérer sa mémoire avec `dispose`.
+- Adapter la toile à la fenêtre (`Math.min`, ratio 63 / 88, événement `resize`) et passer une fonction sans parenthèses à un écouteur.
+
 ### Git (en bonus)
 - `commit`, `remote`, `push`, `pull`, `clone` ; dépôt : https://github.com/ClaymanFR/Pokemon151
 
 ## Pour reprendre
 
-Prochaine mission (étape 4) : première scène Three.js dans la modale (scène, caméra, renderer, boucle d'animation).
+Prochaine mission (étape 5) : faire tourner la carte à la souris ou au doigt (`pointermove`), puis comparer avec `OrbitControls` ; inertie, retour en douceur, dos de carte.
+
+À faire à l'étape 7 : vérifier que la carte ne dépasse pas en largeur sur un écran très étroit ; netteté mobile avec `setPixelRatio`.
 
 À faire plus tard : étendre `cartes.json` au set complet.
 

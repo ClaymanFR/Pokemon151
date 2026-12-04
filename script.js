@@ -7,7 +7,6 @@ camera.position.z = 12;
 
 const toile = document.querySelector('#modale-canvas');
 const renderer = new THREE.WebGLRenderer({ canvas: toile });
-renderer.setSize(378, 528);
 
 const forme = new THREE.PlaneGeometry(6.3, 8.8);
 const peau = new THREE.MeshBasicMaterial({ color: 'green' });
@@ -22,6 +21,15 @@ function animer() {
 }
 
 animer();
+
+function redimensionner() {
+    const hauteur = Math.min(528, window.innerHeight * 0.7);
+    const largeur = hauteur * 63 / 88;
+    renderer.setSize(largeur, hauteur);
+}
+
+redimensionner();
+window.addEventListener('resize', redimensionner);
 
 async function chargerCartes() {
     const response = await fetch('cartes.json');
