@@ -15,6 +15,13 @@ const carte3D = new THREE.Mesh(forme, peau);
 scene.add(carte3D);
 const chargeur = new THREE.TextureLoader();
 
+function animer() {
+    requestAnimationFrame(animer);
+    carte3D.rotation.y += 0.01;
+    renderer.render(scene, camera);
+}
+
+animer();
 
 async function chargerCartes() {
     const response = await fetch('cartes.json');
@@ -44,7 +51,6 @@ async function chargerCartes() {
                 peau.map = texture;                     // coller image
                 peau.color.set('white');                // enlever le vert
                 peau.needsUpdate = true;                // prévenir Three.js
-                renderer.render(scene, camera);             // photo
             });
         });
     });
