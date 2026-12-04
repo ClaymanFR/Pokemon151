@@ -4,6 +4,7 @@ async function chargerCartes() {
     const grille = document.querySelector('#grille');
     const modale = document.querySelector('#modale');
     const modaleImage = document.querySelector('#modale-image');
+    const boutonModale = document.querySelector('#fermer-modale');
 
     cartes.forEach(carte => {
         const divCarte = document.createElement("div");   // fabriquer
@@ -22,6 +23,17 @@ async function chargerCartes() {
             modaleImage.alt = `Image du pokémon ${carte.name}`;
         });
     });
+
+    boutonModale.addEventListener('click', () => {
+        modale.classList.remove('ouverte');
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === "Escape") {
+            modale.classList.remove('ouverte');
+        };
+    });
+
 }
 
 chargerCartes();
