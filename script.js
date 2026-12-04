@@ -13,7 +13,14 @@ async function chargerCartes() {
         imgCarte.src =  `${carte.image}/low.webp`;
         imgCarte.alt = `Image du pokémon ${carte.name}`;
         divCarte.appendChild(imgCarte);
+
+        divCarte.addEventListener('click', () => {
+            console.log(carte.name);
+        });
+
     });
 }
 
 chargerCartes();
+
+
