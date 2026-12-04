@@ -1,13 +1,24 @@
 import * as THREE from 'three';
-console.log(THREE.REVISION);
 
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(45, 378 / 528, 0.1, 100);
+camera.position.z = 12;
+
+const toile = document.querySelector('#modale-canvas');
+const renderer = new THREE.WebGLRenderer({ canvas: toile });
+renderer.setSize(378, 528);
+
+const forme = new THREE.PlaneGeometry(6.3, 8.8);
+const peau = new THREE.MeshBasicMaterial({ color: 'green' });
+const carte3D = new THREE.Mesh(forme, peau);
+scene.add(carte3D);
 
 async function chargerCartes() {
     const response = await fetch('cartes.json');
     const cartes = await response.json();
     const grille = document.querySelector('#grille');
     const modale = document.querySelector('#modale');
-    const modaleImage = document.querySelector('#modale-image');
     const boutonModale = document.querySelector('#fermer-modale');
     const barreRecherche = document.querySelector('#search');
 
@@ -25,8 +36,7 @@ async function chargerCartes() {
 
         divCarte.addEventListener('click', () => {
             modale.classList.add('ouverte');
-            modaleImage.src =  `${carte.image}/high.webp`;
-            modaleImage.alt = `Image du pokémon ${carte.name}`;
+            renderer.render(scene, camera); // prend la "photo"
         });
     });
 

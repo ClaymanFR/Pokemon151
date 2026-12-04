@@ -64,10 +64,6 @@ h1 {
     gap: 16px;
 }
 
-#modale-image {
-    max-height: 60vh;
-}
-
 .carte.cachee {
     display: none;
 }
