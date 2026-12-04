@@ -31,7 +31,13 @@ async function chargerCartes() {
     document.addEventListener('keydown', (event) => {
         if (event.key === "Escape") {
             modale.classList.remove('ouverte');
-        };
+        }
+    });
+
+    modale.addEventListener('click', (event) => {
+        if (event.target === modale) {
+            modale.classList.remove('ouverte');
+        }
     });
 
 }
